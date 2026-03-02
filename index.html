@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张睿婕 · 个人主页</title>
+    <!-- 清新简约风格，适配 GitHub Pages 双语展示 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f5fb 0%, #e6eef9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(21, 50, 80, 0.3);
+            padding: 2.5rem 2.8rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            transition: all 0.2s ease;
+        }
+
+        /* 语言切换栏 */
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+            gap: 0.6rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f3a4b;
+            border: 1px solid rgba(46, 91, 120, 0.2);
+        }
+
+        .lang-btn.active {
+            background: #1c3c55;
+            color: white;
+            border-color: #1c3c55;
+            box-shadow: 0 8px 16px -6px rgba(20, 60, 90, 0.3);
+        }
+
+        .lang-btn:not(.active):hover {
+            background: rgba(255,255,255,0.6);
+            border-color: #8ba9c2;
+        }
+
+        /* 内容容器 */
+        .lang-content {
+            display: block;
+        }
+
+        [data-lang="en"] {
+            display: none;
+        }
+
+        /* 通用章节 */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #11212e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid rgba(55, 96, 120, 0.2);
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title span {
+            background: #d6e3f0;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #173247;
+        }
+
+        /* 基本信息网格 */
+        .basic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem 1.8rem;
+            background: rgba(255,255,255,0.6);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            border: 1px solid white;
+        }
+
+        .basic-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .basic-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #4c697b;
+            margin-bottom: 0.3rem;
+        }
+
+        .basic-value {
+            font-size: 1.2rem;
+            font-weight: 540;
+            color: #0f2838;
+            word-break: break-word;
+        }
+
+        .basic-value a {
+            color: #1f5370;
+            text-decoration: none;
+            border-bottom: 1px dashed #7b9eb3;
+        }
+
+        .basic-value a:hover {
+            border-bottom: 2px solid #0a384f;
+        }
+
+        /* 个人简介 */
+        .bio-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #1c3645;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.8rem 2.2rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.8);
+        }
+
+        /* 技能标签云 */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.2rem;
+            background: rgba(255,255,255,0.5);
+            padding: 2rem 2.2rem;
+            border-radius: 2.2rem;
+            border: 1px solid white;
+        }
+
+        .skill-tag {
+            background: #203e54;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            box-shadow: 0 8px 14px -8px rgba(0, 35, 55, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.1s ease;
+        }
+
+        .skill-tag.light {
+            background: #99b8d4;
+            color: #0e2d3f;
+            font-weight: 550;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.02);
+        }
+
+        /* 脚注小点缀 */
+        .foot-note {
+            margin-top: 2rem;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #50758b;
+            border-top: 1px dashed #b8cfdf;
+            padding-top: 1.2rem;
+        }
+
+        .foot-note i {
+            font-style: normal;
+            background: #e2edf5;
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+        }
+
+        @media (max-width: 550px) {
+            .card { padding: 1.8rem; }
+            .basic-grid { grid-template-columns: 1fr; }
+            .lang-bar { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 双语切换按钮 -->
+        <div class="lang-bar">
+            <button class="lang-btn active" id="btn-zh">🇨🇳 中文</button>
+            <button class="lang-btn" id="btn-en">🇬🇧 English</button>
+        </div>
+
+        <!-- ========== 中文内容 ========== -->
+        <div id="content-zh" class="lang-content" data-lang="zh" style="display: block;">
+            <!-- 基本信息 -->
+            <section class="section">
+                <div class="section-title">
+                    📋 基本信息 <span>BASIC</span>
+                </div>
+                <div class="basic-grid">
+                    <div class="basic-item">
+                        <span class="basic-label">姓名</span>
+                        <span class="basic-value">张睿婕</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">学校</span>
+                        <span class="basic-value">华东政法大学</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">专业</span>
+                        <span class="basic-value">会计学（司法会计方向）</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">联系方式</span>
+                        <span class="basic-value"><a href=" ">3552176511@qq.com</a ></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 个人简介 (中文) —— 请根据您的经历微调 -->
+            <section class="section">
+                <div class="section-title">
+                    ✍️ 个人简介 <span>PROFILE</span>
+                </div>
+                <div class="bio-text">
+                    华东政法大学会计学（司法会计方向）本科生，具备法学与会计学的复合视角。善于在数字与规范之间建立连接，对财务数据分析、司法鉴定相关领域充满兴趣。课余热爱舞台与镜头，相信感性与理性的平衡能带来更开阔的思维。乐于学习，勇于尝试，期待用专业与热情创造价值。
+                </div>
+            </section>
+
+            <!-- 技能 (中文) —— 包含唱歌、跳舞、Python、摄影等 -->
+            <section class="section">
+                <div class="section-title">
+                    🛠️ 技能 <span>SKILLS</span>
+                </div>
+                <div class="skills-cloud">
+                    <span class="skill-tag">Python (Pandas / 数据分析)</span>
+                    <span class="skill-tag light">唱歌 · 通俗/民谣</span>
+                    <span class="skill-tag">舞蹈 · K-pop/现代舞</span>
+                    <span class="skill-tag light">摄影 · 人像/生活记录</span>
+                    <span class="skill-tag">Excel / 财务软件</span>
+                    <span class="skill-tag light">司法会计基础</span>
+                    <span class="skill-tag">沟通与表达</span>
+                </div>
+            </section>
+
+            <!-- 快速点睛 -->
+            <div class="foot-note">
+                <i>⚡ 复合 · 细致 · 热忱</i>
+            </div>
+        </div>
+
+        <!-- ========== 英文内容 ========== -->
+        <div id="content-en" class="lang-content" data-lang="en" style="display: none;">
+            <!-- Basic Info -->
+            <section class="section">
+                <div class="section-title">
+                    📋 BASIC INFO <span>基本信息</span>
+                </div>
+                <div class="basic-grid">
+                    <div class="basic-item">
+                        <span class="basic-label">Name</span>
+                        <span class="basic-value">Ruijie Zhang</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">University</span>
+                        <span class="basic-value">East China University of Political Science and Law</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">Major</span>
+                        <span class="basic-value">Accounting (Forensic Accounting)</span>
+                    </div>
+                    <div class="basic-item">
+                        <span class="basic-label">Contact</span>
+                        <span class="basic-value"><a href="mailto:3552176511@qq.com">3552176511@qq.com</a ></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile (English) -->
+            <section class="section">
+                <div class="section-title">
+                    ✍️ PROFILE <span>个人简介</span>
+                </div>
+                <div class="bio-text">
+                    Undergraduate student majoring in Accounting (Forensic Accounting) at ECUPL, with a unique interdisciplinary background in law and accounting. Skilled at bridging the gap between figures and regulations, deeply interested in financial data analysis and forensic identification. Outside the classroom, I embrace singing, dancing, and photography, believing that a balance of sensibility and rationality leads to broader thinking. Eager to learn and take on challenges, aiming to create value with professionalism and passion.
+                </div>
+            </section>
+
+            <!-- Skills (English) -->
+            <section class="section">
+                <div class="section-title">
+                    🛠️ SKILLS <span>技能</span>
+                </div>
+                <div class="skills-cloud">
+                    <span class="skill-tag">Python (Pandas / Data Analysis)</span>
+                    <span class="skill-tag light">Singing · Pop/Folk</span>
+                    <span class="skill-tag">Dance · K-pop/Contemporary</span>
+                    <span class="skill-tag light">Photography · Portrait/Life</span>
+                    <span class="skill-tag">Excel / Accounting Software</span>
+                    <span class="skill-tag light">Forensic Accounting Basics</span>
+                    <span class="skill-tag">Communication & Expression</span>
+                </div>
+            </section>
+
+            <!-- Quick glimpse -->
+            <div class="foot-note">
+                <i>⚡ Interdisciplinary · Meticulous · Enthusiastic</i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 简洁切换脚本 -->
+    <script>
+        (function() {
+            const btnZh = document.getElementById('btn-zh');
+            const btnEn = document.getElementById('btn-en');
+            const contentZh = document.getElementById('content-zh');
+            const contentEn = document.getElementById('content-en');
+
+            function setActiveLang(lang) {
+                if (lang === 'zh') {
+                    btnZh.classList.add('active');
+                    btnEn.classList.remove('active');
+                    contentZh.style.display = 'block';
+                    contentEn.style.display = 'none';
+                } else {
+                    btnEn.classList.add('active');
+                    btnZh.classList.remove('active');
+                    contentEn.style.display = 'block';
+                    contentZh.style.display = 'none';
+                }
+            }
+
+            btnZh.addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveLang('zh');
+            });
+
+            btnEn.addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveLang('en');
+            });
+
+            // 默认中文
+        })();
+    </script>
+
+    <!-- 邮箱可直达，方便联系 -->
+</body>
+</html>
